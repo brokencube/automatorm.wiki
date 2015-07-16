@@ -41,7 +41,7 @@ HodgePodge\Core\Database::register([
 
 Many of the examples below will be based around this small example database:
 
-![Basic Database Layout image](https://www.brokencube.co.uk/img/basic_db_layout.png)
+![Basic Database Layout image](http://static.brokencube.co.uk/basic_db_layout.png)
 
 # Functionality
 ## Search Functions
@@ -79,7 +79,7 @@ Blog::findAll([new Common\SqlString("id = 3 or (id = 4 and title = 'foo')")]);
 The properties available on Model objects are combination of standard PHP properties set on the object, dynamically created properties, and database table data. In some circumstances, some of these different sources of properties may have duplicate names - the code evaluates to various sources of data in a specific priority order (in order of the subheadings below). You can see all of the properties in this order by calling `echo Orm\Dump::dump($object);`. Inaccessible properties (due to their name being used by a higher priority source) will be struckthrough and greyed out. You can see this on almost all objects with the 'id' property, which is both set directly on the object, and returned in the table data.
 
 Example output from Dump:
-![Dump Example](https://www.brokencube.co.uk/img/orm_dump_example.png)
+![Dump Example](http://static.brokencube.co.uk/orm_dump_example.png)
 
 ### Object Properties
 These are just the normal PHP properties set directly on the object.
