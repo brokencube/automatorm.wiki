@@ -74,6 +74,14 @@ Blog::findAll(['date' => new Common\SqlString('now()') ]);
                                               
 // Select * from blog where id = 3 or (id = 4 and title = 'foo');
 Blog::findAll([new Common\SqlString("id = 3 or (id = 4 and title = 'foo')")]);
+
+// Select * from blog where id > 123;
+Blog::findAll(['id>' => 123 ]);           
+Blog::findAll(['>id' => 123 ]);           
+
+// Select * from blog where id is not null
+Blog::findAll(['!id' => null ]);           
+
 ```
 ## Properties
 The properties available on Model objects are combination of standard PHP properties set on the object, dynamically created properties, and database table data. In some circumstances, some of these different sources of properties may have duplicate names - the code evaluates to various sources of data in a specific priority order (in order of the subheadings below). You can see all of the properties in this order by calling `echo Orm\Dump::dump($object);`. Inaccessible properties (due to their name being used by a higher priority source) will be struckthrough and greyed out. You can see this on almost all objects with the 'id' property, which is both set directly on the object, and returned in the table data.
