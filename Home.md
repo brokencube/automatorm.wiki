@@ -36,13 +36,13 @@ Automatorm\Database\Connection::register([
   'user' => 'root',
   'password' => 'password',
   'database' => 'defaultschema'
-]);
+], 'default');
 ```
 
 Alternatively, the Connection class can be handed an existing PDO object:
 
 ```php
-Automatorm\Database\Connection::register($pdo);
+Automatorm\Database\Connection::register($pdo, 'default');
 ```
 Many of the examples below will be based around this small example database:
 
