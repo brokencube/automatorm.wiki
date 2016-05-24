@@ -4,7 +4,7 @@ Use composer to install the "brokencube\automatorm" package.
 
 ```php
 // Get db connection (registered as 'default')
-HodgePodge\Core\Database::register($dbcredentials);    
+Automatorm\Database\Connection::register($pdo);
 
 // Get db schema for the ORM and assign to 'models' namespace
 Automatorm\Orm\Schema::generate('default', 'models');  
@@ -29,9 +29,9 @@ The ORM requires you to follow a few schema design rules to function correctly:
 * Junction tables should contain an equal number of columns and foreign keys (and no id column)
 * All columns that are foreign keys must end in '_id'
 
-It uses the HodgePodge\Core\Database class for database connections. Each connection should be assigned a name (if one is not supplied, it will be `'default'`). Syntax:
+It uses the Automatorm\Database\Connection class for database connections. Each connection should be assigned a name (if one is not supplied, it will be `'default'`). Syntax:
 ```php
-HodgePodge\Core\Database::register([
+Automatorm\Database\Connection::register([
   'server' => 'database_url/ipaddress',
   'user' => 'root',
   'password' => 'password',
@@ -39,6 +39,11 @@ HodgePodge\Core\Database::register([
 ]);
 ```
 
+Alternatively, the Connection class can be handed an existing PDO object:
+
+```php
+Automatorm\Database\Connection::register($pdo);
+```
 Many of the examples below will be based around this small example database:
 
 ![Basic Database Layout image](http://static.brokencube.co.uk/basic_db_layout.png)
