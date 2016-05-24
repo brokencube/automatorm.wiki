@@ -58,6 +58,8 @@ $where are an array of simple comparisons which are transformed into a set of wh
 Common\SqlString objects can be used to pass raw SQL strings that will not be auto-escaped (e.g. to run functions).
 Examples:
 ```php
+use Automatorm\Database\SqlString;
+
 // Select * from blog where id = 4 Limit 1;
 Blog::get(4);                      
 Blog::find(['id' => 4]);                      
@@ -75,10 +77,10 @@ Blog::findAll(['date' => null]);
 Blog::findAll(['id' => [1,2,3,4] ]);           
   
 // Select * from blog where date = now();
-Blog::findAll(['date' => new Common\SqlString('now()') ]);
+Blog::findAll(['date' => new SqlString('now()') ]);
                                               
 // Select * from blog where id = 3 or (id = 4 and title = 'foo');
-Blog::findAll([new Common\SqlString("id = 3 or (id = 4 and title = 'foo')")]);
+Blog::findAll([new SqlString("id = 3 or (id = 4 and title = 'foo')")]);
 
 // Select * from blog where id > 123;
 Blog::findAll(['id>' => 123 ]);           
