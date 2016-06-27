@@ -52,6 +52,7 @@ Many of the examples below will be based around this small example database:
 ## Search Functions
 * `Blog::get($id)`  Returns the object corresponding to the table row with id = $id (or null)
 * `Blog::find($where)`  Returns the first object found using the $where clause (see below) or null
+* `Blog::getAll(array $ids)`  Returns a Orm\Collection object containing all matching rows found where id in $ids 
 * `Blog::findAll($where)` Returns a Orm\Collection object containing all matching rows found using $where clause.
 
 $where are an array of simple comparisons which are transformed into a set of where clauses 'AND'ed together.
