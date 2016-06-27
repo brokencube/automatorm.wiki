@@ -68,13 +68,14 @@ Blog::find(['id' => 4]);
 Blog::find(['title' => "Fool'd"]);            
 
 // Select * from blog where id = 100 and title = 'Foo';
-Blog::findAll(['id' => 100, 'title' => 'Foo']);  
+Blog::findAll(['id' => 100, 'title' => 'Foo']);
 
 // Select * from blog where date is null;
-Blog::findAll(['date' => null]);         
+Blog::findAll(['date' => null]);
 
 // Select * from blog where id in (1,2,3,4);
-Blog::findAll(['id' => [1,2,3,4] ]);           
+Blog::findAll(['id' => [1,2,3,4] ]);
+Blog::getAll([1,2,3,4]);
   
 // Select * from blog where date = now();
 Blog::findAll(['date' => new SqlString('now()') ]);
