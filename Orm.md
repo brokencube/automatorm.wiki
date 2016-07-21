@@ -3,56 +3,74 @@
 ![Basic Database Layout image](https://github.com/brokencube/automatorm/wiki/assets/basic_db_layout.png)
 
 # Functionality
-## Search Functions
+## "Get" functions
 * `Blog::get($id)`  Returns the object corresponding to the table row with id = $id (or null)
-* `Blog::find($where)`  Returns the first object found using the $where clause (see below) or null
 * `Blog::getAll(array $ids)`  Returns a Orm\Collection object containing all matching rows found where id in $ids 
+
+At it's simplist, the ORM allows you to easily retrieve "Model" object versions of records (rows) in the database, from the table references by your class name.
+
+Therefore:
+```php
+class Blog extends Model {}
+
+$blog = Blog::get(1);
+```
+will execute the SQL query `SELECT * FROM blog WHERE id = 1` and then return an object that contains the data read from the appropriate row in the database.
+
+## Search Functions
+* `Blog::find($where)`  Returns the first object found using the $where clause (see below) or null
 * `Blog::findAll($where)` Returns a Orm\Collection object containing all matching rows found using $where clause.
 
-$where are an array of simple comparisons which are transformed into a set of where clauses 'AND'ed together.
-Common\SqlString objects can be used to pass raw SQL strings that will not be auto-escaped (e.g. to run functions).
-Examples:
+As opposed to "get" functions which uses the id of the row you are looking for, "find" functions uses arbitary where clauses to find the row you want. Most simple searching/filtering can be done without having to write any SQL at all.
+
+$where in this context is an array of simple comparisons which are transformed into a set of where clauses 'AND'ed together. The exact format of these is documented [here](https://github.com/brokencube/automatorm/wiki/ORM.where), but here are a few examples of the types of queries you can create:
 ```php
 use Automatorm\Database\SqlString;
 
-// Select * from blog where id = 4 Limit 1;
+# Select * from blog where id = 4 Limit 1;
 Blog::get(4);                      
 Blog::find(['id' => 4]);                      
 
-// Select * from blog where title = 'Fool\'d' Limit 1;
+# Select * from blog where title = 'Fool\'d' Limit 1;
 Blog::find(['title' => "Fool'd"]);            
 
-// Select * from blog where id = 100 and title = 'Foo';
+# Select * from blog where id = 100 and title = 'Foo';
 Blog::findAll(['id' => 100, 'title' => 'Foo']);
 
-// Select * from blog where date is null;
+# Select * from blog where date is null;
 Blog::findAll(['date' => null]);
 
-// Select * from blog where id in (1,2,3,4);
+// "in" clauses can be used by passing an array of values to find
+# Select * from blog where id in (1,2,3,4);
 Blog::findAll(['id' => [1,2,3,4] ]);
 Blog::getAll([1,2,3,4]);
-  
-// Select * from blog where date = now();
-Blog::findAll(['date' => new SqlString('now()') ]);
-                                              
-// Select * from blog where id = 3 or (id = 4 and title = 'foo');
-Blog::findAll([new SqlString("id = 3 or (id = 4 and title = 'foo')")]);
 
-// Select * from blog where id > 123;
+# Select * from blog where title in ('First', 'Second');
+Blog::findAll(['title' => ['First','Second'] ]);
+  
+// Comparison symbols can be prefixed or postfixed depending on your coding style
+# Select * from blog where id > 123;
 Blog::findAll(['id>' => 123]);           
 Blog::findAll(['>id' => 123]);           
 
-// Select * from blog where id is not null
+# Select * from blog where id is not null
 Blog::findAll(['!id' => null]);           
 
-// Select * from blog where title like '%today%'
+# Select * from blog where title like '%today%'
 Blog::findAll(['%title' => '%today%']);
 
-// Select * from blog where title not like '%today' Limit 1
+# Select * from blog where title not like '%today' Limit 1
 Blog::find(['!%title' => '%today']);
+
+// SqlString objects can be used to pass raw SQL strings that will not be auto-escaped (e.g. to run functions).
+# Select * from blog where date = now();
+Blog::findAll(['date' => new SqlString('now()') ]);
+
+# Select * from blog where id = 3 or (id = 4 and title = 'foo');
+Blog::findAll([new SqlString("id = 3 or (id = 4 and title = 'foo')")]);
 ```
 
-The SQL generated for the above examples will actually differ slightly as it will use PDO's paramaterized queries to avoid SQL injection issues.
+_The SQL generated for the above examples will actually differ slightly as it will use PDO's paramaterized queries to avoid SQL injection issues._
 
 ## Properties
 The properties available on Model objects are combination of standard PHP properties set on the object, dynamically created properties, and database table data. In some circumstances, some of these different sources of properties may have duplicate names - the code evaluates to various sources of data in a specific priority order (in order of the subheadings below). You can see all of the properties in this order by calling `echo Orm\Dump::dump($object);`. Inaccessible properties (due to their name being used by a higher priority source) will be struckthrough and greyed out. You can see this on almost all objects with the 'id' property, which is both set directly on the object, and returned in the table data.
