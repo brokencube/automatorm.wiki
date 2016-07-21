@@ -1,5 +1,5 @@
 # Basic Usage
-## Basic setup
+## Basic setup and example
 Use composer to install the "brokencube\automatorm" package.
 
 ```php
@@ -29,24 +29,11 @@ The ORM requires you to follow a few schema design rules to function correctly:
 * Junction tables should contain an equal number of columns and foreign keys (and no id column)
 * All columns that are foreign keys must end in '_id'
 
-It uses the Automatorm\Database\Connection class for database connections. Each connection should be assigned a name (if one is not supplied, it will be `'default'`). Syntax:
-```php
-Automatorm\Database\Connection::register([
-  'server' => 'database_url/ipaddress',
-  'user' => 'root',
-  'password' => 'password',
-  'database' => 'defaultschema'
-], 'default');
-```
+It uses the Automatorm\Database\Connection class for database connections. Each connection should be assigned a name (if one is not supplied, it will be `'default'`). See [Database](https://github.com/brokencube/automatorm/wiki/Database)
 
-Alternatively, the Connection class can be handed an existing PDO object:
-
-```php
-Automatorm\Database\Connection::register($pdo, 'default');
-```
 Many of the examples below will be based around this small example database:
 
-![Basic Database Layout image](http://static.brokencube.co.uk/basic_db_layout.png)
+![Basic Database Layout image](https://github.com/brokencube/automatorm/wiki/assets/basic_db_layout.png)
 
 # Functionality
 ## Search Functions
@@ -104,7 +91,7 @@ The SQL generated for the above examples will actually differ slightly as it wil
 The properties available on Model objects are combination of standard PHP properties set on the object, dynamically created properties, and database table data. In some circumstances, some of these different sources of properties may have duplicate names - the code evaluates to various sources of data in a specific priority order (in order of the subheadings below). You can see all of the properties in this order by calling `echo Orm\Dump::dump($object);`. Inaccessible properties (due to their name being used by a higher priority source) will be struckthrough and greyed out. You can see this on almost all objects with the 'id' property, which is both set directly on the object, and returned in the table data.
 
 Example output from Dump:
-![Dump Example](http://static.brokencube.co.uk/orm_dump_example.png)
+![Dump Example](https://github.com/brokencube/automatorm/wiki/assets/orm_dump_example.png)
 
 ### Object Properties
 These are just the normal PHP properties set directly on the object.
