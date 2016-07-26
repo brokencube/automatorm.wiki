@@ -3,7 +3,8 @@
 ![Basic Database Layout image](https://github.com/brokencube/automatorm/wiki/assets/basic_db_layout.png)
 
 # Functionality
-## "Get" functions
+## Select functions
+### Get
 * `Blog::get($id)`  Returns the object corresponding to the table row with id = $id (or null)
 * `Blog::getAll(array $ids)`  Returns a Orm\Collection object containing all matching rows found where id in $ids 
 
@@ -17,7 +18,7 @@ $blog = Blog::get(1);
 ```
 will execute the SQL query `SELECT * FROM blog WHERE id = 1` and then return an object that contains the data read from the appropriate row in the database.
 
-## Search Functions
+### Find
 * `Blog::find($where)`  Returns the first object found using the $where clause (see below) or null
 * `Blog::findAll($where)` Returns a Orm\Collection object containing all matching rows found using $where clause.
 
@@ -73,9 +74,11 @@ Blog::findAll([new SqlString("id = 3 or (id = 4 and title = 'foo')")]);
 _The SQL generated for the above examples will actually differ slightly as it will use PDO's paramaterized queries to avoid SQL injection issues._
 
 ## Properties
+`::get()` and `::find()` return objects that are a subclass of "Model". 
 The properties available on Model objects are combination of standard PHP properties set on the object, dynamically created properties, and database table data. In some circumstances, some of these different sources of properties may have duplicate names - the code evaluates to various sources of data in a specific priority order (in order of the subheadings below). You can see all of the properties in this order by calling `echo Orm\Dump::dump($object);`. Inaccessible properties (due to their name being used by a higher priority source) will be struckthrough and greyed out. You can see this on almost all objects with the 'id' property, which is both set directly on the object, and returned in the table data.
 
 Example output from Dump:
+
 ![Dump Example](https://github.com/brokencube/automatorm/wiki/assets/orm_dump_example.png)
 
 ### Object Properties
@@ -113,7 +116,7 @@ echo $blog->title;    // Prints "My First Entry"
 Various database relationships can be automatically traversed using properties:
 
 #### Simple Joins (M-1)
-The simple case where a column in the table has a foreign key connected to the primary key of another table. For example, if we have a `blog_comment` table that links to `blog` via a column called "blog_id", we could access the blog entry for a comment like this:
+The simple case where a column in the table has a foreign key connected to the primary key of another table. In our example database, we have a `blog_comment` table that links to `blog` via a column called "blog_id"; we can access the blog entry for a comment like this:
 
 ```php
 $comment = BlogComment::get(1);
@@ -127,7 +130,8 @@ $blog = $comment->blog;         // equivalent to $blog = Blog::get($comment->blo
 echo $comment->blog->title;     // Prints "My First Entry"
 ```
 #### Reverse Joins (1-M)
-You can also lookup these column -> primary key relationships in reverse. The system will try and generate a sensible name for this property, but you many need to look up the generated name using the `Dump::dump()` function. This property will return a Collection (see below) of the appropriate Model objects (because 'many' results could come back). Collections act like arrays in most cases.
+You can also lookup these column -> primary key relationships in reverse. The system will try and generate a sensible name for this property, but you many need to look up the generated name using the `Dump::dump()` function. This property will return a Collection (see below) of the appropriate Model objects (because 'many' results could come back). Collections act like arrays in most cases (see below).
+*TODO* Explaination of naming convention
 
 ```php
 $blog = Blog::get(1);
@@ -140,12 +144,12 @@ foreach($comments as $comment)
 }
 ```
 #### Junction / Pivot Tables (M-M)
-Many to many relationships are normally encapsulated in databases by using an intermediary table. The Model object will expose a property named for the junction table, which directly connects the two tables. Accessing the property from one end of the M-M relationship, will return a Collection of objects from the other end (skipping over the Junction table completely). So, in the context of the example db above, using the "blog_likes" property on the Blog object will yield a Collection of Account objects.
+Many to many relationships are normally encapsulated in databases by using an intermediary table. The Model object will expose a property named for this "pivot" table, which directly connects the two tables. Accessing the property from one end of the M-M relationship, will return a Collection of objects from the other end (skipping over the pivot table completely). So, in the context of the example db above, using the "blog_likes" property on the Blog object will yield a Collection of Account objects.
 
 ```php
 $blog = Blog::get(1);
 $accounts_that_liked_entry = $blog->blog_likes;
-// BlogLikes is the name of the Junction Table
+// BlogLikes is the name of the Pivot Table
 
 foreach($accounts_that_liked_entry as $account)
 {
@@ -193,6 +197,38 @@ echo implode(',', $comment_ids->toArray());
 
 // Shorthand via chaining
 echo implode(',', Blog::findAll(['id' => [1, 2]])->blog_comment->id->toArray());
+
+// Delete several blogs
+$blogs = Blog::findAll(['id' => [3, 4]);
+$blogs->delete();  // Calls the delete function on each blog object, and returns an array of the return values from that function.
 ```
 
 ## Updates / Inserts
+Each model object contains a Orm\Data object within it, which is a representation of the data held in the database. We use these objects to create and update data in the database.
+
+### Insert / Create
+To create a new row in a table, we first have to get a new Data object for that table. We can then add the new data to that object, and commit it to the database:
+```php
+$data = Blog::newData();
+$data->title = 'New Blog Post';
+$data->content = 'Content, content content.......';
+$data->account = Account::get(1);
+$data->date = new \DateTime();
+$id = $data->commit();
+
+$blog = Blog::get($id);
+```
+
+### Update
+To update data, we have to get the Data object from the row that we want to update
+
+```php
+$blog = Blog::get(4);
+$data = $blog->data();
+$data->title = 'New Blog Post - Updated';
+$data->content = 'New Content, content content.......';
+$data->commit();
+
+$blog->dataUpdate($data); // This step will be unneccessary in future versions of Automatorm
+```
+
