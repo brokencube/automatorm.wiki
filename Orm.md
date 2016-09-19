@@ -203,7 +203,7 @@ $blogs = Blog::findAll(['id' => [3, 4]);
 $blogs->delete();  // Calls the delete function on each blog object, and returns an array of the return values from that function.
 ```
 
-## Updates / Inserts
+## Other Database Actions
 Each model object contains a Orm\Data object within it, which is a representation of the data held in the database. We use these objects to create and update data in the database.
 
 ### Insert / Create
@@ -232,3 +232,15 @@ $data->commit();
 $blog->dataUpdate($data); // This step will be unneccessary in future versions of Automatorm
 ```
 
+### Delete
+Deleting rows is similar to updating, except we call a special function to mark the row for deletion;
+
+```php
+$blog = Blog::get(4);
+$data = $blog->data();
+$data->delete();
+$data->commit();
+```
+
+Currently, the Model object is not updated to know that it is an "orphan" and not connected to a live row - this will make other actions that use this object (e.g. updates) fail with an SQL error.
+Future releases of Automatorm will detect this state and throw a more suitable exception instead of running an SQL command that may fail.
