@@ -49,7 +49,7 @@ Blog::getAll([1,2,3,4]);
 # Select * from blog where title in ('First', 'Second');
 Blog::findAll(['title' => ['First','Second'] ]);
   
-// Comparison symbols can be prefixed or postfixed depending on your coding style
+// Comparison symbols can be pre- or post-fixed depending on your coding style
 # Select * from blog where id > 123;
 Blog::findAll(['id>' => 123]);           
 Blog::findAll(['>id' => 123]);           
