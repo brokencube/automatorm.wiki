@@ -60,6 +60,9 @@ Blog::findAll(['!id' => null]);
 # Select * from blog where title like '%today%'
 Blog::findAll(['%title' => '%today%']);
 
+# Select * from blog where title = 'today' order by id desc limit 10, 20 
+Blog::findAll(['title' => 'today'], ['sort' => 'id desc', 'limit' => 20, 'offset' => 10]);
+
 # Select * from blog where title not like '%today' Limit 1
 Blog::find(['!%title' => '%today']);
 
