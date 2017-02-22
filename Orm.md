@@ -60,13 +60,17 @@ Blog::findAll(['!id' => null]);
 # Select * from blog where title like '%today%'
 Blog::findAll(['%title' => '%today%']);
 
-# Select * from blog where title = 'today' order by id desc limit 10, 20 
-Blog::findAll(['title' => 'today'], ['sort' => 'id desc', 'limit' => 20, 'offset' => 10]);
+# Select * from blog where title = 'today' order by id desc
+Blog::findAll(['title' => 'today'], ['sort' => 'id desc']);
+
+# Select * from blog limit 10, 20 
+Blog::findAll([], ['limit' => 20, 'offset' => 10]);
 
 # Select * from blog where title not like '%today' Limit 1
 Blog::find(['!%title' => '%today']);
 
-// SqlString objects can be used to pass raw SQL strings that will not be auto-escaped (e.g. to run functions).
+// SqlString objects can be used to pass raw SQL strings 
+// that will not be auto-escaped (e.g. to run functions).
 # Select * from blog where date = now();
 Blog::findAll(['date' => new SqlString('now()') ]);
 
