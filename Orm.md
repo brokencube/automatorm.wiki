@@ -103,6 +103,9 @@ These are defined like this:
 ```php
 class Blog extends Automatorm\Orm\Model 
 {
+  /**
+   * @property-read string $foo
+   */
   protected function _property_foo()
   {
     return $this->id . '-' . $this->title;
@@ -112,6 +115,8 @@ class Blog extends Automatorm\Orm\Model
 $blog = Blog::get(1);
 echo $blog->foo;   // Prints "1-My First Entry"
 ```
+
+The PHPDoc block comment will help your editor/IDE know that this object has this property.
 
 ### Table Data
 Next, the Model will look for table data from a column matching the property name. This is returned now if found.
