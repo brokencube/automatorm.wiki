@@ -226,9 +226,7 @@ $data->title = 'New Blog Post';
 $data->content = 'Content, content content.......';
 $data->account = Account::get(1);
 $data->date = new \DateTime();
-$id = $data->commit();
-
-$blog = Blog::get($id);
+$blog = Blog::commitNew($data);
 ```
 
 ### Update
@@ -239,9 +237,7 @@ $blog = Blog::get(4);
 $data = $blog->data();
 $data->title = 'New Blog Post - Updated';
 $data->content = 'New Content, content content.......';
-$data->commit();
-
-$blog->dataUpdate($data); // This step will be unneccessary in future versions of Automatorm
+$blog->commit();
 ```
 
 ### Delete
@@ -249,9 +245,8 @@ Deleting rows is similar to updating, except we call a special function to mark 
 
 ```php
 $blog = Blog::get(4);
-$data = $blog->data();
-$data->delete();
-$data->commit();
+$blog->data()->delete();
+$blog->commit();
 ```
 
 Currently, the Model object is not updated to know that it is an "orphan" and not connected to a live row - this will make other actions that use this object (e.g. updates) fail with an SQL error.
