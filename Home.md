@@ -7,12 +7,20 @@ $ composer require brokencube\automatorm:^6.0
 ```
 
 ```php
-// Get db connection (registered as 'default')
-$connection = Automatorm\Database\Connection::register($pdo);
+<?php
+// init.php
+use Automatorm\Database\Connection;
+use Automatorm\Orm\Schema;
+
+// Get db connection
+$connection = Connection::register($pdo);
 
 // Get db schema for the ORM and assign to 'models' namespace
-Automatorm\Orm\Schema::generate($connection, 'models');  
+Schema::generate($connection, 'models');  
+```
 
+```php
+<?php
 // Create a class that is linked to a table named "blog"
 namespace models {
   Class Blog extends Automatorm\Orm\Model {}
