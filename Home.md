@@ -4,6 +4,7 @@
 ## Basic setup and example
 ```bash
 $ composer require brokencube\automatorm:^6.0
+```
 
 ```php
 // Get db connection (registered as 'default')
