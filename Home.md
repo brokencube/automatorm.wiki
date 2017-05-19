@@ -1,13 +1,16 @@
+> Note - This documentation is for v6, which is still in alpha
+
 # Basic Usage
 ## Basic setup and example
-Use composer to install the "brokencube\automatorm" package.
+```bash
+$ composer require brokencube\automatorm:^6.0
 
 ```php
 // Get db connection (registered as 'default')
-Automatorm\Database\Connection::register($pdo);
+$connection = Automatorm\Database\Connection::register($pdo);
 
 // Get db schema for the ORM and assign to 'models' namespace
-Automatorm\Orm\Schema::generate('default', 'models');  
+Automatorm\Orm\Schema::generate($connection, 'models');  
 
 // Create a class that is linked to a table named "blog"
 namespace models {
