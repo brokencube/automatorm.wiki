@@ -9,7 +9,7 @@ $ composer require brokencube\automatorm:^6.0
 ```php
 <?php
 // init.php
-use Automatorm\Database\Connection;
+use Automatorm\DataLayer\Database\Connection;
 use Automatorm\Orm\Schema;
 
 // Get db connection
