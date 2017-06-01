@@ -1,7 +1,7 @@
 # Database
 ## Setup
 ```php
-use Automatorm\Database\Connection;
+use Automatorm\DataLayer\Database\Connection;
 
 // Get db connection (registered as 'default')
 $connection = Connection::register([
@@ -9,12 +9,11 @@ $connection = Connection::register([
   'user' => 'root',
   'password' => 'password',
   'database' => 'defaultschema'
-], 'default');
+]);
 
 // Alternatively, use and existing PDO connection
-$connection = Automatorm\Database\Connection::register($pdo);
+$connection = Connection::register($pdo);
 ```
-The second parameter of the register function names the connection. This can be used as shorthand to access the Connection from a global context using Connection::get($name)
 
 ## SQL Queries
 
@@ -24,7 +23,7 @@ Having set up a database connection above, we can then run queries:
 use Automatorm\Database\Query;
 
 // Create a new query, assuming default connection 'default'
-$query = new Query();
+$query = new Query($connection);
 
 // Specify a query to run
 $query->sql('SELECT * FROM blog WHERE id = 1');
