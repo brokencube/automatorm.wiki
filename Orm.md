@@ -237,8 +237,20 @@ $blog = Blog::get(4);
 $data = $blog->data();
 $data->title = 'New Blog Post - Updated';
 $data->content = 'New Content, content content.......';
-$blog->commit();
+$blog->commit($data);
 ```
+
+### Mass assignment
+In the common case that you have an array of key/value pairs (e.g. from a form submission), you can assign all of these in one go like this.
+
+```php
+$fields = ['title' => 'New Blog Post - Updated', 'content' => 'New Content, content content.......'];
+$blog = Blog::get(4);
+$data = $blog->data()->assign($fields, ['title', 'content']);
+$blog->commit($data);
+```
+
+The second parameter to assign is a whitelist of keys that will get assigned - any additional keys defined in $fields will get ignored.
 
 ### Delete
 Deleting rows is similar to updating, except we call a special function to mark the row for deletion;
