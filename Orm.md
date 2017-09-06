@@ -257,8 +257,8 @@ Deleting rows is similar to updating, except we call a special function to mark 
 
 ```php
 $blog = Blog::get(4);
-$blog->data()->delete();
-$blog->commit();
+$db = $blog->data()->delete();
+$blog->commit($db);
 ```
 
 Currently, the Model object is not updated to know that it is an "orphan" and not connected to a live row - this will make other actions that use this object (e.g. updates) fail with an SQL error.
