@@ -1,5 +1,3 @@
-> Note - This documentation is for v6, which is still in alpha
-
 # Basic Usage
 ## Basic setup and example
 ```bash
